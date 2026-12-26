@@ -1,0 +1,11 @@
+@model CuentaNuevaFormulario
+@{ ViewData["Title"] = "Crear cuenta"; ViewData["Auto1"] = "given-name"; ViewData["Auto2"] = "family-name"; ViewData["Auto3"] = "tel"; }
+<form class="panel angosto" method="post">
+    <h1>Crear cuenta</h1>
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <partial name="_Persona" />
+    <div class="campo"><label asp-for="Email"></label><input asp-for="Email" required autocomplete="email" /><span asp-validation-for="Email"></span></div>
+    <div class="campo"><label asp-for="Password"></label><input asp-for="Password" required minlength="10" autocomplete="new-password" aria-describedby="pista" /><small id="pista">Mínimo 10 letras. Una frase es más fácil de recordar.</small><span asp-validation-for="Password"></span></div>
+    <button class="boton grande">Crear cuenta</button>
+    <p>¿Ya tienes una? <a asp-action="Login">Ingresa</a></p>
+</form>

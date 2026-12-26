@@ -1,0 +1,16 @@
+@model PaginaUsuarios
+@{ ViewData["Title"] = "Usuarios"; var yo = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value; }
+<div class="titulo"><h1>Usuarios</h1><p class="acciones"><a class="boton borde" asp-action="Archivo"><icono nombre="archive" /> Archivo</a> <a class="boton" asp-action="Crear"><icono nombre="plus-lg" /> Nueva cuenta</a></p></div>
+<form class="filtros" method="get" role="search">
+    <div class="campo"><label for="buscar">Nombre o correo</label><input id="buscar" name="buscar" type="search" value="@Model.Buscar" /></div>
+    <label class="marcar"><input type="checkbox" name="inactivos" value="true" checked="@Model.Inactivos" /> Ver desactivadas</label>
+    <button class="boton borde"><icono nombre="search" /> Buscar</button>
+</form>
+@if (Model.Usuarios.Count == 0) { <p class="vacio">No hay cuentas con esa búsqueda.</p> }
+else
+{
+    <div class="panel tabla-ancha" tabindex="0" role="region" aria-label="Cuentas"><table>
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Teléfono</th><th scope="col">Rol</th><th scope="col">Desde</th><th scope="col">Acciones</th></tr></thead>
+        <tbody>@foreach (var u in Model.Usuarios) { <tr><th scope="row">@u.Nombre</th><td>@u.Email</td><td>@(u.Telefono ?? "—")</td><td>@u.Rol</td><td>@u.Desde.Dia()</td><td>@if (u.Id == yo) { <span class="suave">Tu cuenta</span> } else { <a asp-action="Editar" asp-route-id="@u.Id" aria-label="Editar a @u.Nombre">Editar</a> }</td></tr> }</tbody>
+    </table></div>
+}

@@ -1,0 +1,66 @@
+@{
+    var adentro = User.Identity?.IsAuthenticated == true;
+    var aqui = $"{ViewContext.RouteData.Values["controller"]}/{ViewContext.RouteData.Values["action"]}";
+    var enlaces = new List<(string Texto, string Icono, string Control, string Accion)>();
+    if (User.IsInRole(Roles.Cliente))
+    {
+        enlaces.Add(("Rutinas", "calendar3-week", "Rutinas", "Index"));
+        enlaces.Add(("Progreso", "graph-up-arrow", "Progreso", "Index"));
+        enlaces.Add(("Historial", "clock-history", "Progreso", "Historial"));
+    }
+    else if (adentro)
+    {
+        enlaces.Add(("Equipo", "people-fill", "Equipo", "Index"));
+        enlaces.Add(("Rutinas", "calendar3-week", "Rutinas", "Index"));
+    }
+    enlaces.Add(("Ejercicios", "lightning-charge-fill", "Ejercicios", "Index"));
+    if (User.IsInRole(Roles.Administrador))
+    {
+        enlaces.Add(("Usuarios", "person-gear", "Admin", "Index"));
+    }
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | GymYanten</title>
+    <meta name="description" content="Rutinas y progreso de un gimnasio en un solo lugar." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/img/icono.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/estilos.css" asp-append-version="true" />
+    <script src="~/gym.js" asp-append-version="true" defer></script>
+</head>
+<body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="barra">
+        <a class="marca" href="/">GYM<b>YANTEN</b></a>
+        <nav class="menu" aria-label="Principal">
+            @foreach (var e in enlaces)
+            {
+                var activo = aqui == $"{e.Control}/{e.Accion}" || (e.Control != "Progreso" && aqui.StartsWith(e.Control + "/"));
+                <a asp-controller="@e.Control" asp-action="@e.Accion" asp-route-id="" aria-current="@(activo ? "page" : null)"><icono nombre="@e.Icono" /> @e.Texto</a>
+            }
+        </nav>
+        <div class="cuenta">
+            <a class="discreto" asp-controller="Home" asp-action="Ayuda" aria-label="Ayuda" title="Ayuda"><icono nombre="question-circle" /></a>
+            @if (adentro)
+            {
+                <a class="discreto" asp-controller="Account" asp-action="Perfil" aria-label="Mi cuenta" title="Mi cuenta"><icono nombre="person-circle" /></a>
+                <form asp-controller="Account" asp-action="Logout" asp-route-id="" method="post"><button class="discreto" aria-label="Salir" title="Salir"><icono nombre="box-arrow-right" /></button></form>
+            }
+            else
+            {
+                <a class="boton" asp-controller="Account" asp-action="Login">Ingresar</a>
+            }
+        </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+        @if (TempData["Aviso"] is string aviso)
+        {
+            <p class="aviso" role="status"><icono nombre="check-lg" /> @aviso</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

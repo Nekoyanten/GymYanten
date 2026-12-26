@@ -1,0 +1,25 @@
+@model Grafica
+@* La tabla tiene los datos y gym.js dibuja la gráfica a partir de ella. Sin JavaScript queda la tabla. *@
+@if (Model.Puntos.Count == 0)
+{
+    <p class="vacio">@Model.Vacia</p>
+}
+else
+{
+    <figure class="grafica" data-unidad="@Model.Unidad" data-forma="@(Model.Linea ? "linea" : "barras")" data-titulo="@Model.Titulo">
+        <details open>
+            <summary>Ver los datos</summary>
+            <div class="tabla-ancha" tabindex="0" role="region" aria-label="Datos de @Model.Titulo">
+                <table>
+                    <thead><tr><th scope="col">Fecha</th><th scope="col">Detalle</th></tr></thead>
+                    <tbody>
+                        @foreach (var p in Model.Puntos)
+                        {
+                            <tr data-fecha="@p.Fecha.ToString("yyyy-MM-dd")" data-valor="@p.Valor.ToString(System.Globalization.CultureInfo.InvariantCulture)"><th scope="row">@p.Eje</th><td>@p.Detalle</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </figure>
+}

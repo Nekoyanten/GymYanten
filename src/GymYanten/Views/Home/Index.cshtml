@@ -1,0 +1,14 @@
+@{ ViewData["Title"] = "Inicio"; }
+<section class="portada">
+    <div>
+        <h1>Cada peso<br />deja <em>rastro.</em></h1>
+        <p>Tu entrenador arma la rutina. Tú anotas lo que hiciste. GymYanten te muestra si estás avanzando.</p>
+        <p class="acciones">
+            <a class="boton grande" asp-controller="Account" asp-action="Registro">Crear cuenta</a>
+            <a class="boton borde grande" asp-controller="Account" asp-action="Login">Ingresar</a>
+        </p>
+    </div>
+    <svg class="discos" viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="156" /><circle cx="160" cy="160" r="118" /><circle cx="160" cy="160" r="70" /><circle class="eje" cx="160" cy="160" r="26" />
+    </svg>
+</section>

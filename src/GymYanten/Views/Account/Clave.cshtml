@@ -1,0 +1,10 @@
+@model ClaveFormulario
+@{ ViewData["Title"] = "Cambiar contraseña"; }
+<form class="panel angosto" method="post">
+    <h1>Cambiar contraseña</h1>
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <div class="campo"><label asp-for="Actual"></label><input asp-for="Actual" required autocomplete="current-password" /><span asp-validation-for="Actual"></span></div>
+    <div class="campo"><label asp-for="Nueva"></label><input asp-for="Nueva" required minlength="10" autocomplete="new-password" /><span asp-validation-for="Nueva"></span></div>
+    <button class="boton">Cambiar contraseña</button>
+    <p><a asp-action="Perfil">Volver a mi cuenta</a></p>
+</form>

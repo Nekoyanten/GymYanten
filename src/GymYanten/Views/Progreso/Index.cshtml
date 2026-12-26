@@ -1,0 +1,73 @@
+@model PaginaProgreso
+@{
+    ViewData["Title"] = Model.EsPropio ? "Mi progreso" : $"Progreso de {Model.Cliente.Nombre}";
+    var id = Model.EsPropio ? null : Model.Cliente.Id;
+    var r = Model.Resumen;
+    var tope = r.Grupos.Count == 0 ? 1 : r.Grupos[0].Series;
+}
+<div class="titulo">
+    <h1>@(Model.EsPropio ? "Mi progreso" : Model.Cliente.NombreCompleto)</h1>
+    <p class="acciones"><a class="boton borde" asp-action="Historial" asp-route-id="@id"><icono nombre="clock-history" /> Historial</a>
+        <a class="boton borde" asp-action="Exportar" asp-route-id="@id"><icono nombre="download" /> Descargar datos</a></p>
+</div>
+@if (r.Sesiones == 0 && Model.Marcas.Count == 0)
+{
+    <p class="vacio">@(Model.EsPropio ? "Aquí verás tu avance cuando anotes el primer entrenamiento." : "Todavía no ha anotado entrenamientos.") @if (Model.EsPropio) { <a href="/Rutinas">Ir a mis rutinas</a> }</p>
+    return;
+}
+<nav class="periodo" aria-label="Período">
+    @foreach (var (semanas, texto) in ProgresoController.Periodos)
+    {
+        <a asp-action="Index" asp-route-id="@id" asp-route-semanas="@semanas" asp-route-ejercicio="@Model.EjercicioId" aria-current="@(semanas == Model.Semanas ? "true" : null)">@texto</a>
+    }
+</nav>
+<dl class="cifras">
+    <div><dt>Entrenamientos</dt><dd>@r.Sesiones</dd></div>
+    <div><dt>Kilos movidos</dt><dd>@r.Volumen.ToString("#,0")</dd>
+        @if (r.CambioVolumen is { } cambio) { <dd class="nota">@(cambio == 0 ? "Igual que" : $"{Math.Abs(cambio):0} % {(cambio > 0 ? "más" : "menos")} que") el período anterior</dd> }</div>
+    <div><dt>Racha</dt><dd>@r.Racha <small>@(r.Racha == 1 ? "semana" : "semanas")</small></dd></div>
+</dl>
+<div class="tablero">
+    @if (Model.Avance is { } avance)
+    {
+        <section class="panel ancho">
+            <div class="titulo"><div><h2>@avance.Titulo</h2><p class="suave">@(Model.AvanceEnPeso ? "Peso máximo por día, en kg" : "Fuerza estimada, en kg")</p></div>
+                <form class="filtros" method="get"><input type="hidden" name="semanas" value="@Model.Semanas" />
+                    <div class="campo"><label for="ejercicio">Ejercicio</label><select id="ejercicio" name="ejercicio" data-enviar>@foreach (var m in Model.Marcas) { <option value="@m.EjercicioId" selected="@(m.EjercicioId == Model.EjercicioId)">@m.Ejercicio</option> }</select></div><button class="boton borde">Ver</button></form></div>
+            <partial name="_Grafica" model="avance" />
+        </section>
+    }
+    <section class="panel"><h2>@Model.Volumen.Titulo</h2><partial name="_Grafica" model="Model.Volumen" /></section>
+    <section class="panel"><h2>Series por músculo</h2>
+        @if (r.Grupos.Count == 0) { <p class="vacio">No hay entrenamientos en este período.</p> }
+        <ul class="grupos">
+            @foreach (var (grupo, series) in r.Grupos)
+            {
+                <li><span>@grupo.Texto()</span><b>@series</b><svg aria-hidden="true" width="100%" height="8"><rect width="@(series * 100 / tope)%" height="8" rx="2" /></svg></li>
+            }
+        </ul>
+    </section>
+</div>
+@if (Model.Marcas.Count > 0)
+{
+    <section class="panel">
+        <h2>Mejores marcas</h2>
+        <p class="suave">La tendencia compara las últimas cuatro semanas con todo lo anterior.</p>
+        <div class="tabla-ancha" tabindex="0" role="region" aria-label="Mejores marcas"><table>
+            <thead><tr><th scope="col">Ejercicio</th><th scope="col">Peso máximo</th><th scope="col">Fecha</th><th scope="col">Fuerza estimada</th><th scope="col">Tendencia</th></tr></thead>
+            <tbody>
+                @foreach (var m in Model.Marcas)
+                {
+                    var (icono, texto) = m.Tendencia switch
+                    {
+                        Tendencia.Sube => ("arrow-up-right", $"Sube {m.Cambio:0.#} %"),
+                        Tendencia.Baja => ("arrow-down-right", $"Baja {-m.Cambio:0.#} %"),
+                        Tendencia.Igual => ("arrow-right", "Sin cambio"),
+                        Tendencia.Pausado => ("pause-fill", "En pausa"),
+                        _ => ("star-fill", "Nuevo"),
+                    };
+                    <tr><th scope="row">@m.Ejercicio</th><td>@m.MejorPeso.Kilos()</td><td>@m.Fecha.Dia()</td><td>@(m.FuerzaEstimada > 0 ? m.FuerzaEstimada.Kilos() : "—")</td><td><span class="tendencia @m.Tendencia.ToString().ToLowerInvariant()"><icono nombre="@icono" /> @texto</span></td></tr>
+                }
+            </tbody></table></div>
+    </section>
+}

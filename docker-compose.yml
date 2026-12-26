@@ -1,0 +1,26 @@
+# Todo en un paso, sin instalar .NET ni SQL Server. Copia .env.example a .env, cambia las claves y ejecuta: docker compose up
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${CLAVE_SQL:?Copia .env.example a .env}
+    volumes: ["datos:/var/opt/mssql"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1'"]
+      interval: 5s
+      retries: 30
+  web:
+    build: .
+    depends_on:
+      sql: { condition: service_healthy }
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      ConnectionStrings__DefaultConnection: Server=sql;Database=GymYantenDB;User Id=sa;Password=${CLAVE_SQL};TrustServerCertificate=True
+      Admin__Correo: ${ADMIN_CORREO}
+      Admin__Clave: ${ADMIN_CLAVE}
+      Demo__Clave: ${DEMO_CLAVE}
+    volumes: ["llaves:/home/app/.aspnet/DataProtection-Keys"]
+volumes:
+  datos:
+  llaves:

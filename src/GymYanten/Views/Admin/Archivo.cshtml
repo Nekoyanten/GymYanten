@@ -1,0 +1,11 @@
+@model (List<Ejercicio> Ejercicios, List<Rutina> Rutinas)
+@{ ViewData["Title"] = "Archivo"; }
+<div class="titulo"><h1>Archivo</h1><a class="boton borde" asp-action="Index">Volver a usuarios</a></div>
+<div class="columnas">
+    <section class="panel"><h2>Ejercicios</h2>
+        @if (Model.Ejercicios.Count == 0) { <p class="suave">Vacío.</p> }
+        <ul class="personas">@foreach (var e in Model.Ejercicios) { <li><span>@e.Nombre</span><form asp-action="RecuperarEjercicio" asp-route-id="@e.Id" method="post"><button class="enlace" aria-label="Recuperar @e.Nombre">Recuperar</button></form></li> }</ul></section>
+    <section class="panel"><h2>Rutinas</h2>
+        @if (Model.Rutinas.Count == 0) { <p class="suave">Vacío.</p> }
+        <ul class="personas">@foreach (var r in Model.Rutinas) { <li><span>@r.Nombre, de @r.Entrenador!.Nombre</span><form asp-action="RecuperarRutina" asp-route-id="@r.Id" method="post"><button class="enlace" aria-label="Recuperar @r.Nombre">Recuperar</button></form></li> }</ul></section>
+</div>

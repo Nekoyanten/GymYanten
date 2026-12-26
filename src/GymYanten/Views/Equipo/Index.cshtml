@@ -1,0 +1,31 @@
+@model PaginaEquipo
+@{
+    ViewData["Title"] = "Equipo";
+    var ausentes = Model.Ausentes.ToList();
+    string Hace(int? dias) => dias switch { null => "Nunca ha entrenado", 0 => "Hoy", 1 => "Ayer", _ => $"Hace {dias} días" };
+}
+<h1>Equipo</h1>
+@if (Model.Clientes.Count == 0)
+{
+    <p class="vacio">Aún no acompañas a nadie. Asigna una de tus <a href="/Rutinas">rutinas</a> para empezar.</p>
+    return;
+}
+<dl class="cifras">
+    <div><dt>Clientes</dt><dd>@Model.Clientes.Count</dd></div>
+    <div><dt>Entrenaron esta semana</dt><dd>@Model.ActivosEstaSemana</dd></div>
+    <div><dt>Sesiones esta semana</dt><dd>@Model.SesionesEstaSemana</dd></div>
+</dl>
+<div class="tablero">
+    <section class="panel"><h2>@Model.Sesiones.Titulo</h2><partial name="_Grafica" model="Model.Sesiones" /></section>
+    <section class="panel"><h2>Dejaron de venir</h2>
+        <p class="suave">@PaginaEquipo.DiasDeAlerta días o más sin entrenar.</p>
+        @if (ausentes.Count == 0) { <p class="vacio">Nadie. Todos vinieron hace poco.</p> }
+        <ul class="personas">@foreach (var c in ausentes) { <li><a asp-controller="Progreso" asp-action="Index" asp-route-id="@c.Id">@c.Nombre</a><span class="tendencia baja"><icono nombre="exclamation-triangle-fill" /> @Hace(c.DiasSinEntrenar)</span></li> }</ul>
+    </section>
+</div>
+<section class="panel"><h2>Todos los clientes</h2>
+    <div class="tabla-ancha" tabindex="0" role="region" aria-label="Todos los clientes"><table>
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Sesiones en 4 semanas</th><th scope="col">Último entrenamiento</th></tr></thead>
+        <tbody>@foreach (var c in Model.Clientes) { <tr><th scope="row"><a asp-controller="Progreso" asp-action="Index" asp-route-id="@c.Id">@c.Nombre</a></th><td>@c.SesionesUltimoMes</td><td>@Hace(c.DiasSinEntrenar)</td></tr> }</tbody>
+    </table></div>
+</section>

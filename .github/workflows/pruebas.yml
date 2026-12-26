@@ -1,0 +1,31 @@
+name: Pruebas
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    env:
+      CLAVE_SQL: Solo-Para-Pruebas-1 # de una base temporal que se borra al terminar
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: Solo-Para-Pruebas-1
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Solo-Para-Pruebas-1 -Q 'SELECT 1'"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test
+        env:
+          PRUEBAS_SQL: Server=localhost;User Id=sa;Password=${{ env.CLAVE_SQL }};TrustServerCertificate=True

@@ -1,0 +1,30 @@
+@model PaginaFormularioRutina
+@{ var f = Model.Formulario; ViewData["Title"] = Model.Id is null ? "Nueva rutina" : "Editar rutina"; }
+<form class="panel" method="post">
+    <h1>@ViewData["Title"]</h1>
+    <div asp-validation-summary="All" role="alert"></div>
+    <div class="campo"><label for="Nombre">Nombre</label><input id="Nombre" name="Nombre" value="@f.Nombre" required maxlength="150" /></div>
+    <div class="dos">
+        <div class="campo"><label for="Nivel">Nivel</label><select id="Nivel" name="Nivel">@foreach (var n in Enum.GetValues<NivelRutina>()) { <option selected="@(n == f.Nivel)">@n</option> }</select></div>
+        <div class="campo"><label for="DuracionEstimadaMinutos">Duración en minutos</label><input id="DuracionEstimadaMinutos" name="DuracionEstimadaMinutos" type="number" min="5" max="300" value="@f.DuracionEstimadaMinutos" required /></div>
+    </div>
+    <div class="campo"><label for="Descripcion">Descripción</label><textarea id="Descripcion" name="Descripcion" rows="2" maxlength="1000">@f.Descripcion</textarea></div>
+    <fieldset>
+        <legend>Ejercicios</legend>
+        <p class="suave">Van en este orden. Deja vacío lo que no uses.</p>
+        <ol class="renglones">
+            @for (var i = 0; i < f.Ejercicios.Count; i++)
+            {
+                var e = f.Ejercicios[i];
+                <li>
+                    <div class="campo"><label for="e@(i)">Ejercicio</label><select id="e@(i)" name="Ejercicios[@i].EjercicioId"><option value="">Ninguno</option>@foreach (var c in Model.Catalogo) { <option value="@c.Id" selected="@(c.Id == e.EjercicioId)">@c.Nombre</option> }</select></div>
+                    <div class="campo"><label for="s@(i)">Series</label><input id="s@(i)" name="Ejercicios[@i].Series" type="number" min="1" max="20" value="@e.Series" /></div>
+                    <div class="campo"><label for="r@(i)">Repeticiones</label><input id="r@(i)" name="Ejercicios[@i].Repeticiones" type="number" min="1" max="200" value="@e.Repeticiones" /></div>
+                    <div class="campo"><label for="d@(i)">Descanso (s)</label><input id="d@(i)" name="Ejercicios[@i].DescansoSegundos" type="number" min="0" max="600" value="@e.DescansoSegundos" /></div>
+                </li>
+            }
+        </ol>
+        <button class="boton borde" type="button" data-agregar hidden><icono nombre="plus-lg" /> Otro ejercicio</button>
+    </fieldset>
+    <p class="acciones"><button class="boton">Guardar rutina</button> <a class="boton borde" href="@(Model.Id is null ? "/Rutinas" : $"/Rutinas/Detalles/{Model.Id}")">Cancelar</a></p>
+</form>

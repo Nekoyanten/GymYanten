@@ -1,0 +1,54 @@
+@model PaginaRutina
+@{ var r = Model.Rutina; ViewData["Title"] = r.Nombre; }
+<div class="titulo">
+    <div>
+        <h1>@r.Nombre</h1>
+        <p class="datos"><span>@r.Nivel</span><span><icono nombre="clock" /> @r.DuracionEstimadaMinutos min</span><span>De @r.Entrenador!.NombreCompleto</span>@if (!r.Activa) { <span>Archivada</span> }</p>
+    </div>
+    @if (Model.PuedeEditar)
+    {
+        <form class="acciones" asp-action="Archivar" asp-route-id="@r.Id" method="post">
+            <a class="boton" asp-action="Editar" asp-route-id="@r.Id"><icono nombre="pencil" /> Editar</a>
+            @if (r.Activa) { <button class="boton borde" data-confirmar="¿Archivar @r.Nombre? Nadie podrá entrenar con ella, pero el historial se conserva."><icono nombre="archive" /> Archivar</button> }
+        </form>
+    }
+    else if (r.Activa)
+    {
+        <a class="boton grande" asp-controller="Progreso" asp-action="Entrenar" asp-route-id="@r.Id">Entrenar</a>
+    }
+</div>
+<p>@r.Descripcion</p>
+@if (r.Ejercicios.Count == 0)
+{
+    <p class="vacio">Esta rutina aún no tiene ejercicios.</p>
+}
+<ol class="plan">
+    @foreach (var e in r.Ejercicios)
+    {
+        <li class="panel">
+            <div><h2>@e.Ejercicio!.Nombre</h2><p class="suave">@e.Ejercicio.Descripcion</p></div>
+            <p class="meta"><b>@e.Series × @e.Repeticiones</b><span>Descansa @e.DescansoSegundos s</span></p>
+        </li>
+    }
+</ol>
+@if (Model.PuedeEditar)
+{
+    <section class="panel">
+        <h2>Quién la usa</h2>
+        @if (r.Asignaciones.Count == 0) { <p class="suave">Nadie todavía.</p> }
+        <ul class="personas">
+            @foreach (var a in r.Asignaciones.OrderBy(a => a.Cliente!.Nombre))
+            {
+                <li><a asp-controller="Progreso" asp-action="Index" asp-route-id="@a.ClienteId">@a.Cliente!.NombreCompleto</a>
+                    <form asp-action="Quitar" asp-route-id="@r.Id" method="post"><input type="hidden" name="clienteId" value="@a.ClienteId" /><button class="enlace" aria-label="Quitar a @a.Cliente!.NombreCompleto">Quitar</button></form></li>
+            }
+        </ul>
+        @if (r.Activa && Model.SinAsignar.Count > 0)
+        {
+            <form class="filtros" asp-action="Asignar" asp-route-id="@r.Id" method="post">
+                <div class="campo"><label for="clienteId">Asignar a</label><select id="clienteId" name="clienteId" required><option value="">Elige una persona</option>@foreach (var c in Model.SinAsignar) { <option value="@c.Id">@c.NombreCompleto</option> }</select></div>
+                <button class="boton borde">Asignar</button>
+            </form>
+        }
+    </section>
+}

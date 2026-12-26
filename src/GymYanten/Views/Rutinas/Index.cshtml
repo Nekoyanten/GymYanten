@@ -1,0 +1,25 @@
+@model List<Rutina>
+@{ ViewData["Title"] = "Rutinas"; var cliente = User.IsInRole(Roles.Cliente); }
+<div class="titulo">
+    <h1>@(cliente ? "Mis rutinas" : "Rutinas")</h1>
+    @if (!cliente) { <a class="boton" asp-action="Crear"><icono nombre="plus-lg" /> Nueva rutina</a> }
+</div>
+@if (Model.Count == 0)
+{
+    <p class="vacio">@(cliente ? "Todavía no te han asignado una rutina. Pídesela a quien te entrena." : "Aún no hay rutinas. Crea la primera.")</p>
+}
+<ul class="fichas">
+    @foreach (var r in Model)
+    {
+        <li class="panel">
+            <h2><a asp-action="Detalles" asp-route-id="@r.Id">@r.Nombre</a></h2>
+            <p class="datos"><span>@r.Nivel</span><span><icono nombre="clock" /> @r.DuracionEstimadaMinutos min</span>@if (cliente) { <span>Con @r.Entrenador!.Nombre</span> } else { <span><icono nombre="people-fill" /> @r.Asignaciones.Count</span> }</p>
+            <p>@r.Descripcion</p>
+            <p class="suave">@string.Join(", ", r.Ejercicios.OrderBy(e => e.Orden).Select(e => e.Ejercicio!.Nombre))</p>
+            <p class="acciones">
+                @if (cliente) { <a class="boton" asp-controller="Progreso" asp-action="Entrenar" asp-route-id="@r.Id" aria-label="Entrenar @r.Nombre">Entrenar</a> }
+                <a class="boton borde" asp-action="Detalles" asp-route-id="@r.Id" aria-label="Ver rutina @r.Nombre">Ver rutina</a>
+            </p>
+        </li>
+    }
+</ul>

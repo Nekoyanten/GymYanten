@@ -1,0 +1,11 @@
+@model EjercicioFormulario
+@{ var nuevo = ViewBag.Id is null; ViewData["Title"] = nuevo ? "Nuevo ejercicio" : "Editar ejercicio"; }
+<form class="panel angosto" method="post">
+    <h1>@ViewData["Title"]</h1>
+    <div class="campo"><label asp-for="Nombre"></label><input asp-for="Nombre" required /><span asp-validation-for="Nombre"></span></div>
+    <div class="campo"><label asp-for="GrupoMuscular"></label>
+        <select asp-for="GrupoMuscular" asp-items="Html.GetEnumSelectList<GrupoMuscular>()" required><option value="">Elige uno</option></select><span asp-validation-for="GrupoMuscular"></span></div>
+    <div class="campo"><label asp-for="Descripcion"></label><textarea asp-for="Descripcion" rows="4"></textarea><span asp-validation-for="Descripcion"></span></div>
+    <label class="marcar"><input asp-for="RequiereEquipo" /> Necesita equipo</label>
+    <p class="acciones"><button class="boton">Guardar</button> <a class="boton borde" asp-action="Index" asp-route-id="">Cancelar</a></p>
+</form>

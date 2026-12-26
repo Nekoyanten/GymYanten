@@ -1,0 +1,7 @@
+@model (string Titulo, string Texto)
+@{ ViewData["Title"] = Model.Titulo; }
+<section class="centro">
+    <h1>@Model.Titulo</h1>
+    <p>@Model.Texto</p>
+    <a class="boton" href="/">Ir al inicio</a>
+</section>

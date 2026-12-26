@@ -1,0 +1,9 @@
+@model PersonaFormulario
+@{ ViewData["Title"] = "Mi cuenta"; ViewData["Auto1"] = "given-name"; ViewData["Auto2"] = "family-name"; ViewData["Auto3"] = "tel"; }
+<form class="panel angosto" method="post">
+    <h1>Mi cuenta</h1>
+    <p class="suave">@User.Identity!.Name</p>
+    <partial name="_Persona" />
+    <button class="boton">Guardar</button>
+    <p><a asp-action="Clave">Cambiar mi contraseña</a></p>
+</form>

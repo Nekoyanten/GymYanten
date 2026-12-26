@@ -1,0 +1,16 @@
+@model UsuarioFormulario
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ var p = (ApplicationUser)ViewBag.Persona; ViewData["Title"] = $"Editar a {p.Nombre}"; ViewData["Auto1"] = ViewData["Auto2"] = ViewData["Auto3"] = "off"; }
+<form class="panel angosto" method="post">
+    <h1>@p.NombreCompleto</h1>
+    <p class="suave">@p.Email</p>
+    <partial name="_Persona" />
+    <div class="campo"><label asp-for="Rol"></label><select asp-for="Rol" asp-items="@(new SelectList(Roles.Todos))"></select><span asp-validation-for="Rol"></span></div>
+    <label class="marcar"><input asp-for="Activo" /> Puede entrar</label>
+    <p class="acciones"><button class="boton">Guardar</button> <a class="boton borde" href="/Admin">Cancelar</a></p>
+</form>
+<form class="panel angosto" asp-action="Clave" asp-route-id="@p.Id" method="post">
+    <h2>Poner otra contraseña</h2>
+    <div class="campo"><label for="nueva">Contraseña nueva</label><input id="nueva" name="nueva" type="password" minlength="10" maxlength="100" required autocomplete="new-password" /></div>
+    <button class="boton borde">Cambiar contraseña</button>
+</form>

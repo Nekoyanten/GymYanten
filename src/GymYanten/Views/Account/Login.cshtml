@@ -1,0 +1,12 @@
+@model LoginFormulario
+@{ ViewData["Title"] = "Ingresar"; }
+<form class="panel angosto" method="post">
+    <h1>Ingresar</h1>
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="campo"><label asp-for="Email"></label><input asp-for="Email" required autocomplete="username" /><span asp-validation-for="Email"></span></div>
+    <div class="campo"><label asp-for="Password"></label><input asp-for="Password" required autocomplete="current-password" /><span asp-validation-for="Password"></span></div>
+    <label class="marcar"><input asp-for="Recordarme" /> Seguir adentro en este equipo</label>
+    <button class="boton grande">Ingresar</button>
+    <p>¿Primera vez? <a asp-action="Registro">Crea tu cuenta</a></p>
+</form>

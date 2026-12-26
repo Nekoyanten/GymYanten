@@ -1,0 +1,6 @@
+@model PersonaFormulario
+<div class="dos">
+    <div class="campo"><label asp-for="Nombre"></label><input asp-for="Nombre" required autocomplete="@ViewData["Auto1"]" /><span asp-validation-for="Nombre"></span></div>
+    <div class="campo"><label asp-for="Apellido"></label><input asp-for="Apellido" required autocomplete="@ViewData["Auto2"]" /><span asp-validation-for="Apellido"></span></div>
+</div>
+<div class="campo"><label asp-for="Telefono"></label><input asp-for="Telefono" type="tel" autocomplete="@ViewData["Auto3"]" /><span asp-validation-for="Telefono"></span></div>

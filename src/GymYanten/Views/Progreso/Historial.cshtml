@@ -1,0 +1,23 @@
+@model PaginaHistorial
+@{ ViewData["Title"] = "Historial"; var id = Model.EsPropio ? null : Model.Cliente.Id; }
+<div class="titulo"><h1>@(Model.EsPropio ? "Historial" : $"Historial de {Model.Cliente.Nombre}")</h1><a class="boton borde" asp-action="Index" asp-route-id="@id"><icono nombre="graph-up-arrow" /> Ver progreso</a></div>
+@if (Model.Sesiones.Count == 0) { <p class="vacio">No hay entrenamientos anotados.</p> }
+<ol class="historial">
+    @foreach (var s in Model.Sesiones)
+    {
+        <li class="panel">
+            <div class="titulo"><div><h2>@s.Fecha.ToString("dddd d 'de' MMMM 'de' yyyy")</h2><p class="suave">@s.Rutina</p></div>
+                @if (Model.EsPropio) { <a class="boton borde" asp-action="Entrenar" asp-route-id="@s.RutinaId" asp-route-fecha="@s.Fecha.ToString("yyyy-MM-dd")" aria-label="Corregir la sesión del @s.Fecha.Dia()"><icono nombre="pencil" /> Corregir</a> }</div>
+            <ul class="hechos">
+                @foreach (var p in s.Ejercicios)
+                {
+                    <li><span>@p.Ejercicio!.Nombre</span><b>@p.SeriesRealizadas × @p.Repeticiones@(p.PesoUsadoKg is { } kg ? $" · {kg.Kilos()}" : "")</b>@if (!string.IsNullOrEmpty(p.Notas)) { <small>@p.Notas</small> }</li>
+                }
+            </ul>
+        </li>
+    }
+</ol>
+<nav class="acciones" aria-label="Páginas">
+    @if (Model.Pagina > 1) { <a class="boton borde" asp-action="Historial" asp-route-id="@id" asp-route-pagina="@(Model.Pagina - 1)">Más recientes</a> }
+    @if (Model.HayMas) { <a class="boton borde" asp-action="Historial" asp-route-id="@id" asp-route-pagina="@(Model.Pagina + 1)">Más antiguos</a> }
+</nav>

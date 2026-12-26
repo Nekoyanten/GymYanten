@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{88FE902A-5CC7-4B82-83B7-3D95F310D9FC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymYanten", "src\GymYanten\GymYanten.csproj", "{57C8A9E1-2BB3-4664-9306-98C910F2673E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pruebas", "pruebas", "{6E40AED9-CB9A-49F5-BAE7-928BD8D7C73B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymYanten.Pruebas", "pruebas\GymYanten.Pruebas\GymYanten.Pruebas.csproj", "{868CE5DB-040F-41A4-8EA9-D6605082726E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{57C8A9E1-2BB3-4664-9306-98C910F2673E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57C8A9E1-2BB3-4664-9306-98C910F2673E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57C8A9E1-2BB3-4664-9306-98C910F2673E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57C8A9E1-2BB3-4664-9306-98C910F2673E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{868CE5DB-040F-41A4-8EA9-D6605082726E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{868CE5DB-040F-41A4-8EA9-D6605082726E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{868CE5DB-040F-41A4-8EA9-D6605082726E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{868CE5DB-040F-41A4-8EA9-D6605082726E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{57C8A9E1-2BB3-4664-9306-98C910F2673E} = {88FE902A-5CC7-4B82-83B7-3D95F310D9FC}
+		{868CE5DB-040F-41A4-8EA9-D6605082726E} = {6E40AED9-CB9A-49F5-BAE7-928BD8D7C73B}
+	EndGlobalSection
+EndGlobal
