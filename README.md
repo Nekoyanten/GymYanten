@@ -120,5 +120,5 @@ Volví sobre la primera versión para revisarla como si fuera de otra persona. E
 Terminado como proyecto de portafolio. Le faltarían, para un gimnasio real, recuperar la contraseña por correo y confirmar la dirección al registrarse.
 
 ---
-Nicolas Yantén · [Portafolio](https://nekoyanten.github.io)
+Nicolas Yanten · [Portafolio](https://nekoyanten.github.io)
 De datos dispersos a algo con forma.
